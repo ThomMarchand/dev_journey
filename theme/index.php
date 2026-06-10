@@ -52,13 +52,13 @@ else :
       </h1>
       <p class="text-base text-[#6B7A8D] leading-relaxed mb-6"><?php echo esc_html($feat_text); ?></p>
       <div class="flex items-center gap-4 text-[0.8rem] text-[#6B7A8D] mb-7">
-        <span>📅 <?php echo get_the_date('j F Y', $featured); ?></span>
-        <span>⏱ <?php echo $feat_read; ?> de lecture</span>
+        <span><i class="ph ph-calendar-blank"></i> <?php echo get_the_date('j F Y', $featured); ?></span>
+        <span><i class="ph ph-timer"></i> <?php echo $feat_read; ?> de lecture</span>
       </div>
       <a href="<?php echo get_permalink($featured); ?>"
          class="inline-flex items-center gap-2 bg-[#2D3A4A] text-[#EDEAE4] px-6 py-3 rounded-xl
                 font-bold text-[0.9rem] hover:opacity-80 transition-opacity no-underline">
-        Lire l'article →
+        Lire l'article <i class="ph ph-arrow-right"></i>
       </a>
     </div>
 

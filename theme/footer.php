@@ -17,17 +17,17 @@
       <a href="https://github.com/ThomMarchand" target="_blank" rel="noopener"
          class="text-[#8A9BB0] text-[0.82rem] px-3 py-1.5 rounded-md border border-[#3D4F62]
                 hover:bg-[#3D4F62] hover:text-white transition-colors no-underline">
-        GitHub ↗
+        GitHub <i class="ph ph-arrow-square-out"></i>
       </a>
       <a href="https://www.linkedin.com/in/thomas-marchand-developpeur-web-full-stack-front-end-back-end-france-javascript-node-react-vue" target="_blank" rel="noopener"
          class="text-[#8A9BB0] text-[0.82rem] px-3 py-1.5 rounded-md border border-[#3D4F62]
                 hover:bg-[#3D4F62] hover:text-white transition-colors no-underline">
-        LinkedIn ↗
+        LinkedIn <i class="ph ph-arrow-square-out"></i>
       </a>
       <a href="https://thomasmarchand.fr" target="_blank" rel="noopener"
          class="text-[#8A9BB0] text-[0.82rem] px-3 py-1.5 rounded-md border border-[#3D4F62]
                 hover:bg-[#3D4F62] hover:text-white transition-colors no-underline">
-        Mon site ↗
+        Mon site <i class="ph ph-arrow-square-out"></i>
       </a>
     </div>
 
@@ -44,7 +44,7 @@
     <button onclick="closeModal('modal-legal')"
             class="absolute top-4 right-4 bg-[#D8D3CA] border-none rounded-lg w-9 h-9 cursor-pointer
                    text-lg flex items-center justify-center hover:bg-[#2D3A4A] hover:text-[#EDEAE4] transition-colors">
-      ✕
+      <i class="ph ph-x"></i>
     </button>
     <h2 class="text-2xl font-extrabold mb-5">Mentions légales</h2>
     <p class="text-sm text-[#6B7A8D] leading-relaxed mb-3">
@@ -74,7 +74,7 @@
     <button onclick="closeModal('modal-privacy')"
             class="absolute top-4 right-4 bg-[#D8D3CA] border-none rounded-lg w-9 h-9 cursor-pointer
                    text-lg flex items-center justify-center hover:bg-[#2D3A4A] hover:text-[#EDEAE4] transition-colors">
-      ✕
+      <i class="ph ph-x"></i>
     </button>
     <h2 class="text-2xl font-extrabold mb-5">Politique de confidentialité</h2>
     <p class="text-sm text-[#6B7A8D] leading-relaxed mb-3">

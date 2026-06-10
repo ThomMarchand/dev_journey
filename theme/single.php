@@ -6,7 +6,7 @@
   <a href="<?php echo esc_url(home_url('/')); ?>"
      class="inline-flex items-center gap-2 text-[#6B7A8D] text-sm font-medium mb-8
             hover:text-[#2D3A4A] transition-colors no-underline">
-    ← Retour aux articles
+    <i class="ph ph-arrow-left"></i> Retour aux articles
   </a>
 
   <!-- Header article -->
@@ -25,9 +25,9 @@
       <?php the_title(); ?>
     </h1>
     <div class="flex flex-wrap gap-5 text-[#6B7A8D] text-[0.85rem] mb-8">
-      <span>📅 <?php echo get_the_date('j F Y'); ?></span>
-      <span>⏱ <?php echo thomas_blog_read_time(); ?> de lecture</span>
-      <span>✍️ Thomas Marchand</span>
+      <span><i class="ph ph-calendar-blank"></i> <?php echo get_the_date('j F Y'); ?></span>
+      <span><i class="ph ph-timer"></i> <?php echo thomas_blog_read_time(); ?> de lecture</span>
+      <span><i class="ph ph-pencil-simple"></i> Thomas Marchand</span>
     </div>
   </div>
 

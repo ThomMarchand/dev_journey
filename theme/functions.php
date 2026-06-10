@@ -17,6 +17,14 @@ function thomas_blog_enqueue(): void {
         [],
         file_exists($css) ? filemtime($css) : '1'
     );
+
+    $phosphor = get_template_directory() . '/dist/phosphor/style.css';
+    wp_enqueue_style(
+        'phosphor-icons',
+        get_template_directory_uri() . '/dist/phosphor/style.css',
+        [],
+        file_exists($phosphor) ? filemtime($phosphor) : '1'
+    );
 }
 add_action('wp_enqueue_scripts', 'thomas_blog_enqueue');
 

@@ -32,7 +32,7 @@
       <a href="mailto:contact@thomasmarchand.fr"
          class="bg-[#2D3A4A] text-[#EDEAE4] px-[18px] py-2 rounded-lg text-sm font-semibold
                 hover:opacity-85 transition-opacity no-underline">
-        Contact →
+        Contact <i class="ph ph-arrow-right"></i>
       </a>
     </nav>
 
