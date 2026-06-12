@@ -3,6 +3,27 @@
 <head>
   <meta charset="<?php bloginfo('charset'); ?>">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<?php
+if (is_singular('post')) {
+    $meta_desc = get_field('meta_description');
+    $canonical = get_field('canonical_url');
+    $og_image  = get_field('image_og');
+    $og_image_url = is_array($og_image) ? ($og_image['url'] ?? '') : (string) $og_image;
+
+    if ($meta_desc) : ?>
+  <meta name="description" content="<?php echo esc_attr($meta_desc); ?>">
+  <meta property="og:description" content="<?php echo esc_attr($meta_desc); ?>">
+<?php endif;
+    if ($canonical) : ?>
+  <link rel="canonical" href="<?php echo esc_url($canonical); ?>">
+<?php endif;
+    if ($og_image_url) : ?>
+  <meta property="og:image" content="<?php echo esc_url($og_image_url); ?>">
+<?php endif; ?>
+  <meta property="og:title" content="<?php echo esc_attr(get_the_title()); ?>">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="<?php echo esc_url(get_permalink()); ?>">
+<?php } ?>
   <?php wp_head(); ?>
 </head>
 <body <?php body_class('bg-[#EDEAE4] text-[#2D3A4A] min-h-screen flex flex-col font-sans antialiased'); ?>>
