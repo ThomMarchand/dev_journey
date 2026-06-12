@@ -23,6 +23,7 @@ if (is_singular('post')) {
   <meta property="og:title" content="<?php echo esc_attr(get_the_title()); ?>">
   <meta property="og:type" content="article">
   <meta property="og:url" content="<?php echo esc_url(get_permalink()); ?>">
+  <meta property="og:locale" content="fr_FR">
 <?php } ?>
   <?php wp_head(); ?>
 </head>
