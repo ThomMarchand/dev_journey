@@ -31,10 +31,17 @@
     </div>
   </div>
 
-  <!-- Hero emoji -->
-  <div class="w-full max-w-[900px] h-[320px] bg-[#D8D3CA] rounded-xl flex items-center justify-center
+  <!-- Hero -->
+  <?php $hero_thumb = get_the_post_thumbnail_url(get_the_ID(), 'full'); ?>
+  <div class="w-full max-w-[900px] h-[320px] bg-[#D8D3CA] rounded-xl overflow-hidden flex items-center justify-center
               text-[6rem] mb-12">
-    <?php echo get_post_meta(get_the_ID(), 'article_emoji', true) ?: '📝'; ?>
+    <?php if ($hero_thumb) : ?>
+      <img src="<?php echo esc_url($hero_thumb); ?>"
+           alt="<?php echo esc_attr(get_the_title()); ?>"
+           class="w-full h-full object-cover">
+    <?php else : ?>
+      <?php echo get_post_meta(get_the_ID(), 'article_emoji', true) ?: '📝'; ?>
+    <?php endif; ?>
   </div>
 
   <!-- Contenu Markdown rendu -->
@@ -74,8 +81,15 @@
          class="bg-white rounded-xl shadow-[0_2px_16px_rgba(45,58,74,.08)] overflow-hidden flex flex-col
                 hover:-translate-y-1 hover:shadow-[0_8px_32px_rgba(45,58,74,.13)] transition-all duration-200
                 no-underline text-[#2D3A4A]">
-        <div class="h-[180px] bg-[#D8D3CA] flex items-center justify-center text-[3.5rem]">
-          <?php echo $emoji; ?>
+        <?php $rthumb = get_the_post_thumbnail_url(get_the_ID(), 'medium_large'); ?>
+        <div class="h-[180px] bg-[#D8D3CA] flex items-center justify-center text-[3.5rem] overflow-hidden">
+          <?php if ($rthumb) : ?>
+            <img src="<?php echo esc_url($rthumb); ?>"
+                 alt="<?php echo esc_attr(get_the_title()); ?>"
+                 class="w-full h-full object-cover">
+          <?php else : ?>
+            <?php echo $emoji; ?>
+          <?php endif; ?>
         </div>
         <div class="p-5 flex flex-col flex-1">
           <?php if ($rtags) : ?>

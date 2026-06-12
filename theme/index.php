@@ -62,9 +62,16 @@ else :
       </a>
     </div>
 
+    <?php $feat_thumb = get_the_post_thumbnail_url($featured->ID, 'large'); ?>
     <div class="rounded-xl overflow-hidden bg-[#D8D3CA] aspect-[4/3] flex items-center justify-center
                 text-7xl order-first md:order-last">
-      <?php echo $feat_emoji; ?>
+      <?php if ($feat_thumb) : ?>
+        <img src="<?php echo esc_url($feat_thumb); ?>"
+             alt="<?php echo esc_attr($featured->post_title); ?>"
+             class="w-full h-full object-cover">
+      <?php else : ?>
+        <?php echo $feat_emoji; ?>
+      <?php endif; ?>
     </div>
   </div>
 
@@ -87,8 +94,15 @@ else :
        class="bg-white rounded-xl shadow-[0_2px_16px_rgba(45,58,74,.08)] overflow-hidden flex flex-col
               hover:-translate-y-1 hover:shadow-[0_8px_32px_rgba(45,58,74,.13)] transition-all duration-200
               no-underline text-[#2D3A4A]">
-      <div class="h-[180px] bg-[#D8D3CA] flex items-center justify-center text-[3.5rem]">
-        <?php echo $emoji; ?>
+      <?php $thumb = get_the_post_thumbnail_url($post->ID, 'medium_large'); ?>
+      <div class="h-[180px] bg-[#D8D3CA] flex items-center justify-center text-[3.5rem] overflow-hidden">
+        <?php if ($thumb) : ?>
+          <img src="<?php echo esc_url($thumb); ?>"
+               alt="<?php echo esc_attr($post->post_title); ?>"
+               class="w-full h-full object-cover">
+        <?php else : ?>
+          <?php echo $emoji; ?>
+        <?php endif; ?>
       </div>
       <div class="p-5 flex flex-col flex-1">
         <?php if ($tags) : ?>
