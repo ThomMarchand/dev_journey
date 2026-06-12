@@ -22,6 +22,7 @@ certificatesResolvers:
 
 providers:
   docker:
+    endpoint: "tcp://socket-proxy:2375"
     exposedByDefault: false
     network: traefik_public
 
