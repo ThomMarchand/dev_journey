@@ -1,3 +1,23 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+  .ez-toc-container {
+    @apply bg-white border border-[#D8D3CA] rounded-xl px-6 py-5 max-w-full
+           shadow-[0_2px_16px_rgba(45,58,74,.08)];
+  }
+
+  .ez-toc-title {
+    @apply text-[#2D3A4A] text-[0.8rem] font-bold uppercase tracking-[0.08em];
+  }
+
+  .ez-toc-list {
+    @apply border-l-2 border-[#EAF0F6] pl-3.5;
+  }
+
+  .ez-toc-list a.ez-toc-link {
+    @apply text-[#6B7A8D] no-underline leading-[1.9] transition-colors duration-150
+           hover:text-[#4A6FA5];
+  }
+}
