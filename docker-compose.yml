@@ -1,37 +1,4 @@
 services:
-  socket-proxy:
-    image: tecnativa/docker-socket-proxy
-    restart: unless-stopped
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-    networks:
-      - socket-proxy
-    environment:
-      CONTAINERS: 1
-      NETWORKS: 1
-      SERVICES: 1
-      TASKS: 1
-
-  traefik:
-    image: traefik:latest
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./traefik/traefik.yml:/traefik.yml:ro
-      - ./traefik/acme.json:/letsencrypt/acme.json
-    networks:
-      - traefik_public
-      - socket-proxy
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.dashboard.rule=Host(`${TRAEFIK_DOMAIN}`)"
-      - "traefik.http.routers.dashboard.entrypoints=web"
-      - "traefik.http.routers.dashboard.service=api@internal"
-      - "traefik.http.routers.dashboard.middlewares=auth"
-      - "traefik.http.middlewares.auth.basicauth.users=${TRAEFIK_AUTH}"
-
   wordpress:
     image: wordpress:php8.3-apache
     restart: unless-stopped
@@ -79,5 +46,3 @@ networks:
   traefik_public:
     external: true
   internal:
-  socket-proxy:
-    internal: true
